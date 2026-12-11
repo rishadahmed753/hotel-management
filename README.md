@@ -1,143 +1,230 @@
 # Hotel Management System
 
-A console based Hotel Management System made for our OOP lab project in Java.
+A Java-based Hotel Management System developed as a university Object-Oriented Programming (OOP) Lab project.
 
-## Description
+The project demonstrates core Java OOP principles through a structured hotel management application, including room reservations, guest management, staff management, booking approval, payment processing, and custom exception handling.
 
-The system manages guests, staff, rooms, bookings and payments of a hotel.
-A guest can book a room, pay the bill in different ways (cash, card or mobile)
-and the manager approves or cancels the booking. The project shows the main OOP
-ideas: inheritance, abstract classes, interfaces, overloading, overriding,
-polymorphism and exception handling.
+## Project Overview
 
-## Features
+The system is designed to demonstrate practical applications of Object-Oriented Programming using Java 17.
 
-- Three guest types: RegularGuest, VIPGuest and CorporateGuest (VIP and Corporate get a discount)
-- Staff types: Manager, Receptionist, Housekeeper, Chef, Waiter, Security and Driver
-- Admin and SystemAdmin
-- Room booking with date check and automatic total cost
-- Cash, Card and Mobile payments (many payments can be added to one booking)
-- Manager can approve a bill, approve a booking and cancel a booking
-- Own exception classes (checked and unchecked) handled with try / catch / finally
-- Date-range room availability (no overlapping bookings, cancelled bookings free the room)
-- Safe payments (no overpayment, no duplicates, remaining balance, dynamic list)
-- Method overloading (`bookRoom`, `approveBooking`, `Room.isAvailable`) and overriding (`getRole`, `showInfo`, `processPayment`)
+### Main Features
 
-## Requirements
+- Guest and User Management
+- Room Management
+- Hotel Booking and Reservation
+- Manager Booking Approval
+- Multiple Guest Categories
+- Cash, Card and Mobile Payment
+- Partial and Full Payment Management
+- Booking Cancellation
+- Input Validation
+- Custom Exception Handling
 
-- Java 17 or newer
-- No database and no external library
+---
 
-## Project Structure
+# Object-Oriented Programming Concepts
 
-```
-src/
-  Main.java
-  exceptions/   HotelException and its subclasses
-  interfaces/   Discountable, Cancellable, Payable
-  models/       User, Guest, Staff, Booking, Room, Payment and the child classes
-  utils/        Validator
-```
+This project demonstrates the major OOP concepts through practical implementations.
 
-## How to Build
+## 1. Encapsulation
 
-Run this from the project folder (the folder that contains `src`):
+- Class attributes are maintained using private access modifiers.
+- Public getters and setters provide controlled access to object data.
+- Validation is performed when necessary to maintain data integrity.
 
-```
-javac -d out src/Main.java src/exceptions/*.java src/interfaces/*.java src/models/*.java src/utils/*.java
-```
+## 2. Inheritance
 
-## How to Run
+The project uses inheritance to establish reusable class relationships.
 
-```
-java -cp out Main
-```
+### User Hierarchy
 
-## Exception Classes
+- User (Abstract Class)
+  - Guest
+    - RegularGuest
+    - VIPGuest
+    - CorporateGuest
+  - Staff
+    - Receptionist
+    - Housekeeper
+    - Chef
+    - Waiter
+    - Security
+    - Driver
+    - Manager
+  - Admin
+    - SystemAdmin
 
-We have two kinds of exceptions and they do not have the same parent:
+## 3. Abstraction
 
-| Kind | Classes | Extends |
-|------|---------|---------|
-| Checked | BookingException, PaymentException, RoomNotAvailableException | HotelException (which extends Exception) |
-| Unchecked | InvalidNameException, InvalidPhoneException, InvalidSalaryException, InvalidDateException, InvalidCardException, InvalidPriceException | RuntimeException |
+Two abstract classes are used:
 
-The unchecked ones are not children of HotelException, because Java does not let one
-class be checked and unchecked at the same time. So `catch (HotelException e)` only
-catches the three checked ones.
+- `User` – Defines common user properties and abstract behavior such as `getRole()`.
+- `Payment` – Defines common payment properties and abstract payment processing behavior.
 
-## Sample Output
+These classes provide a common structure for their subclasses.
 
-The demo has no menu, it runs by itself and prints 9 parts (run it to see all of them). This is the output of
-parts 3 to 7 (booking, payment, manager and exceptions). Dates in the receipts
-will be different on your computer.
+## 4. Polymorphism
 
-```
-===== 3. Bookings (overloading bookRoom) =====
-Booking 101 (regular) total: 6000.0
-Booking 201 (VIP) total: 9450.0
-Booking 301 (corporate) total: 10200.0
-Booking 102 (regular) total: 9000.0
+Runtime polymorphism is demonstrated through method overriding.
 
-===== 4. Payments (polymorphism with Payment[]) =====
-Cash payment of 6000.0 received
------ Receipt -----
-Payment ID : 1
-Type       : CashPayment
-Amount     : 6000.0
-Date       : 2026-12-11
--------------------
-Card payment of 9450.0 done with card ending 5678
------ Receipt -----
-Payment ID : 2
-Type       : CardPayment
-Amount     : 9450.0
-Date       : 2026-12-11
--------------------
-Mobile payment of 10200.0 done. TrxID: TXN-889900
------ Receipt -----
-Payment ID : 3
-Type       : MobilePayment
-Amount     : 10200.0
-Date       : 2026-12-11
--------------------
-Cash payment of 4500.0 received
-Half payment added to booking 102
-Checked exception (PaymentException): Amount 9000.0 is more than the remaining bill 4500.0
+Examples:
 
-===== 5. Manager approve and cancel (overloading approveBooking) =====
-Booking 101 approved by manager Sakib Ahmed
-Booking 201 approved by manager Sakib Ahmed
-Bill approved for booking 201 by manager Sakib Ahmed
-Booking 301 approved by manager Sakib Ahmed
-Room 303 available? false
-Booking 301 cancelled by manager Sakib Ahmed
-Room 303 available after cancel? true
-Not approved (PaymentException): Booking 102 is not fully paid yet
-Bill not approved: Bill of booking 102 is not fully paid. Paid 4500.0 of 9000.0
+- `getRole()` is overridden by different User subclasses.
+- `showInfo()` is overridden by relevant subclasses.
+- `processPayment()` is implemented differently by CashPayment, CardPayment and MobilePayment.
 
-===== 6. Interfaces and checked exceptions =====
-Cancel again failed (BookingException): Booking 301 is already cancelled
-Finally block: cancel check finished
-Checked exception (RoomNotAvailableException): This room is not available
-Finally block: room booking check finished
-Mitu Akter checked in the guest at the Morning shift
-Checked exception (BookingException): Mitu Akter is off duty, cannot do check-in
+The system also demonstrates polymorphism through parent-class references and child-class objects.
 
-===== 7. Unchecked exceptions =====
-InvalidPriceException: Price must be more than 0
-InvalidNameException: Name cannot be empty
-InvalidSalaryException: Salary must be more than 0
-InvalidCardException: Card number must be exactly 16 digits
-InvalidDateException: Check-out must be after check-in
-HotelException caught: Booking 201 is already cancelled
-Finally block: demo finished
-```
+## 5. Method Overloading
 
-## Team
+Method overloading is demonstrated through:
 
-See [TEAM.md](TEAM.md).
+- `bookRoom()` in the Guest class.
+- `approveBooking()` in the Manager class.
 
-## Final verification
+These methods support different parameter lists while maintaining the same method name.
 
-The project was compiled with Java 17 using `javac -Xlint:all` and completed with zero compiler warnings in the final refinement pass. The console demonstration (`Main`) also executed successfully. These checks confirm compilation and the demonstration flow; they are not a substitute for a full automated unit-test suite.
+## 6. Method Overriding
+
+Method overriding is an important part of this project.
+
+Examples include:
+
+| Parent Method | Implementing Classes |
+|---|---|
+| `getRole()` | Guest, Staff, Admin and their subclasses |
+| `showInfo()` | Guest, Staff and Admin subclasses |
+| `processPayment()` | CashPayment, CardPayment, MobilePayment |
+
+The subclasses provide their own implementations of inherited methods.
+
+---
+
+# Interface Implementation
+
+The project uses three interfaces to demonstrate abstraction and contract-based programming.
+
+### 1. Cancellable
+
+Implemented by:
+- Booking
+- Guest
+- Manager
+
+Defines cancellation-related behavior.
+
+### 2. Discountable
+
+Implemented by:
+- VIPGuest
+- CorporateGuest
+
+Defines discount-related behavior.
+
+### 3. Payable
+
+Implemented by:
+- Payment
+
+Defines the payment processing contract.
+
+Interfaces help maintain consistent behavior across different classes.
+
+---
+
+# Exception Handling
+
+Custom Exception Handling is one of the major features of this project.
+
+The project uses a custom exception hierarchy with `HotelException` as the base exception class.
+
+## Checked Exceptions
+
+These exceptions are used for recoverable application-level operations.
+
+- `BookingException`
+- `PaymentException`
+- `RoomNotAvailableException`
+
+## Unchecked Exceptions
+
+These exceptions handle invalid input and validation-related problems.
+
+- `InvalidNameException`
+- `InvalidPhoneException`
+- `InvalidSalaryException`
+- `InvalidDateException`
+- `InvalidCardException`
+- `InvalidPriceException`
+
+## Exception Handling Techniques
+
+The project demonstrates:
+
+- Custom exception creation.
+- Checked and unchecked exceptions.
+- Exception propagation using `throws`.
+- Exception handling using `try-catch`.
+- Resource and execution flow management using `finally`.
+- Meaningful validation error messages.
+
+Exception handling is applied to booking, payment, user information, room management and input validation.
+
+---
+
+# Project Structure
+
+```text
+HotelManagement/
+│
+├── src/
+│   ├── Main.java
+│   │
+│   ├── models/
+│   │   ├── User.java
+│   │   ├── Guest.java
+│   │   ├── RegularGuest.java
+│   │   ├── VIPGuest.java
+│   │   ├── CorporateGuest.java
+│   │   ├── Staff.java
+│   │   ├── Admin.java
+│   │   ├── SystemAdmin.java
+│   │   ├── Manager.java
+│   │   ├── Receptionist.java
+│   │   ├── Housekeeper.java
+│   │   ├── Chef.java
+│   │   ├── Waiter.java
+│   │   ├── Security.java
+│   │   ├── Driver.java
+│   │   ├── Room.java
+│   │   ├── Booking.java
+│   │   ├── Payment.java
+│   │   ├── CashPayment.java
+│   │   ├── CardPayment.java
+│   │   └── MobilePayment.java
+│   │
+│   ├── interfaces/
+│   │   ├── Cancellable.java
+│   │   ├── Discountable.java
+│   │   └── Payable.java
+│   │
+│   ├── exceptions/
+│   │   ├── HotelException.java
+│   │   ├── BookingException.java
+│   │   ├── PaymentException.java
+│   │   ├── RoomNotAvailableException.java
+│   │   ├── InvalidNameException.java
+│   │   ├── InvalidPhoneException.java
+│   │   ├── InvalidSalaryException.java
+│   │   ├── InvalidDateException.java
+│   │   ├── InvalidCardException.java
+│   │   └── InvalidPriceException.java
+│   │
+│   └── utils/
+│       └── Validator.java
+│
+├── README.md
+├── CHANGELOG.md
+├── TEAM.md
+└── .gitignore
