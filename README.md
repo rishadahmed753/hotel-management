@@ -8,7 +8,7 @@ The project demonstrates core Java OOP principles through a structured hotel man
 
 The system is designed to demonstrate practical applications of Object-Oriented Programming using Java 17.
 
-### Main Features
+## Main Features
 
 - Guest and User Management
 - Room Management
@@ -21,23 +21,35 @@ The system is designed to demonstrate practical applications of Object-Oriented 
 - Input Validation
 - Custom Exception Handling
 
----
+## Team Members
 
-# Object-Oriented Programming Concepts
+The following image is the original first page of the supplied UML PDF. It preserves the Team Members table and the **Who Works on What** section in the same layout and wording as the source document.
+
+![Original Team Members and Responsibilities page](docs/uml-page-1.png)
+
+## UML Class Diagram
+
+The following is the original second page of the supplied PDF. The diagram has not been recreated or redesigned; this is a page preview rendered from the original PDF.
+
+![Original Hotel Management System UML Class Diagram](docs/uml-page-2.png)
+
+**Original PDF:** [View or download the complete UML document](docs/Hotel-Management-UML.pdf)
+
+## Object-Oriented Programming Concepts
 
 This project demonstrates the major OOP concepts through practical implementations.
 
-## 1. Encapsulation
+### 1. Encapsulation
 
 - Class attributes are maintained using private access modifiers.
 - Public getters and setters provide controlled access to object data.
 - Validation is performed when necessary to maintain data integrity.
 
-## 2. Inheritance
+### 2. Inheritance
 
 The project uses inheritance to establish reusable class relationships.
 
-### User Hierarchy
+**User Hierarchy**
 
 - User (Abstract Class)
   - Guest
@@ -55,16 +67,16 @@ The project uses inheritance to establish reusable class relationships.
   - Admin
     - SystemAdmin
 
-## 3. Abstraction
+### 3. Abstraction
 
 Two abstract classes are used:
 
-- `User` – Defines common user properties and abstract behavior such as `getRole()`.
-- `Payment` – Defines common payment properties and abstract payment processing behavior.
+- **User** – Defines common user properties and abstract behavior such as `getRole()`.
+- **Payment** – Defines common payment properties and abstract payment processing behavior.
 
 These classes provide a common structure for their subclasses.
 
-## 4. Polymorphism
+### 4. Polymorphism
 
 Runtime polymorphism is demonstrated through method overriding.
 
@@ -76,7 +88,7 @@ Examples:
 
 The system also demonstrates polymorphism through parent-class references and child-class objects.
 
-## 5. Method Overloading
+### 5. Method Overloading
 
 Method overloading is demonstrated through:
 
@@ -85,11 +97,9 @@ Method overloading is demonstrated through:
 
 These methods support different parameter lists while maintaining the same method name.
 
-## 6. Method Overriding
+### 6. Method Overriding
 
 Method overriding is an important part of this project.
-
-Examples include:
 
 | Parent Method | Implementing Classes |
 |---|---|
@@ -99,15 +109,14 @@ Examples include:
 
 The subclasses provide their own implementations of inherited methods.
 
----
-
-# Interface Implementation
+## Interface Implementation
 
 The project uses three interfaces to demonstrate abstraction and contract-based programming.
 
 ### 1. Cancellable
 
 Implemented by:
+
 - Booking
 - Guest
 - Manager
@@ -117,6 +126,7 @@ Defines cancellation-related behavior.
 ### 2. Discountable
 
 Implemented by:
+
 - VIPGuest
 - CorporateGuest
 
@@ -125,40 +135,39 @@ Defines discount-related behavior.
 ### 3. Payable
 
 Implemented by:
+
 - Payment
 
 Defines the payment processing contract.
 
 Interfaces help maintain consistent behavior across different classes.
 
----
-
-# Exception Handling
+## Exception Handling
 
 Custom Exception Handling is one of the major features of this project.
 
-The project uses a custom exception hierarchy with `HotelException` as the base exception class.
+The project uses a custom exception hierarchy with HotelException as the base exception class.
 
-## Checked Exceptions
+### Checked Exceptions
 
 These exceptions are used for recoverable application-level operations.
 
-- `BookingException`
-- `PaymentException`
-- `RoomNotAvailableException`
+- BookingException
+- PaymentException
+- RoomNotAvailableException
 
-## Unchecked Exceptions
+### Unchecked Exceptions
 
 These exceptions handle invalid input and validation-related problems.
 
-- `InvalidNameException`
-- `InvalidPhoneException`
-- `InvalidSalaryException`
-- `InvalidDateException`
-- `InvalidCardException`
-- `InvalidPriceException`
+- InvalidNameException
+- InvalidPhoneException
+- InvalidSalaryException
+- InvalidDateException
+- InvalidCardException
+- InvalidPriceException
 
-## Exception Handling Techniques
+### Exception Handling Techniques
 
 The project demonstrates:
 
@@ -171,12 +180,15 @@ The project demonstrates:
 
 Exception handling is applied to booking, payment, user information, room management and input validation.
 
----
-
-# Project Structure
+## Project Structure
 
 ```text
 HotelManagement/
+│
+├── docs/
+│   ├── Hotel-Management-UML.pdf
+│   ├── uml-page-1.png
+│   └── uml-page-2.png
 │
 ├── src/
 │   ├── Main.java
@@ -228,3 +240,25 @@ HotelManagement/
 ├── CHANGELOG.md
 ├── TEAM.md
 └── .gitignore
+```
+
+## Technologies
+
+- Java 17
+- Object-Oriented Programming
+- UML Class Diagram
+
+## How to Run
+
+1. Make sure Java 17 or a compatible JDK is installed.
+2. Open the project in your preferred Java IDE or terminal.
+3. Compile the Java source files.
+4. Run the `Main` class.
+
+## Project Documentation
+
+The complete original UML document, including the team information page and the class diagram, is available in [`docs/Hotel-Management-UML.pdf`](docs/Hotel-Management-UML.pdf).
+
+## Academic Purpose
+
+This project was developed for academic purposes as part of a university Object-Oriented Programming (OOP) Lab course. It demonstrates the practical application of Java OOP concepts, class relationships, interfaces, exception handling and collaborative software development.
